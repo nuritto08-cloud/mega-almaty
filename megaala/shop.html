@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Shop</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Segoe UI;
+    background:#f5f6fa;
+}
+
+.header{
+    height:200px;
+    background-size:cover;
+    background-position:center;
+    position:relative;
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.4);
+}
+
+.header h1{
+    position:absolute;
+    bottom:20px;
+    left:20px;
+    color:white;
+}
+
+.card{
+    background:white;
+    margin:-30px 15px;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:12px;
+    background:#667eea;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header" id="header">
+    <div class="overlay"></div>
+    <h1 id="name"></h1>
+</div>
+
+<div class="card">
+    <p id="desc"></p>
+    <button onclick="openSite()">Перейти</button>
+    <button onclick="back()">Назад</button>
+</div>
+
+<script>
+let shop = JSON.parse(localStorage.getItem("selectedShop"));
+
+name.textContent = shop.name;
+desc.textContent = "Лучшие предложения от " + shop.name;
+
+header.style.backgroundImage = `url(${shop.img})`;
+
+function openSite(){
+    window.open(shop.url);
+}
+
+function back(){
+    window.location.href="main.html";
+}
+</script>
+
+</body>
+</html>

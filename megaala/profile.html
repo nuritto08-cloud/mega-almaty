@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Профиль</title>
+
+<style>
+body { margin:0; font-family:'Segoe UI'; background:#f5f6fa; }
+
+.header {
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    color:white;
+    padding:40px;
+    text-align:center;
+}
+
+.container { padding:20px; }
+
+.card {
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    margin-top:-30px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2 id="username"></h2>
+</div>
+
+<div class="container">
+    <div class="card">
+        <p>Добро пожаловать 👋</p>
+        <button onclick="back()">Назад</button>
+    </div>
+</div>
+
+<script>
+username.textContent = localStorage.getItem("currentUser");
+
+function back() {
+    window.location.href = "main.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>MegaGuide</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI';
+}
+
+body {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    width: 340px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    cursor: pointer;
+}
+
+p {
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+/* APP */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.card {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 15px;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.shops-grid {
+    display: grid;
+    gap: 10px;
+}
+
+.shop-card {
+    background: #f5f6fa;
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- РЕГИСТРАЦИЯ -->
+<div class="container" id="registerBlock">
+    <h2>Регистрация</h2>
+    <input id="regUser" placeholder="Логин">
+    <input id="regPass" type="password" placeholder="Пароль">
+    <button onclick="register()">Зарегистрироваться</button>
+    <p onclick="showLogin()">Уже есть аккаунт?</p>
+</div>
+
+<!-- ВХОД -->
+<div class="container hidden" id="loginBlock">
+    <h2>Вход</h2>
+    <input id="logUser" placeholder="Логин">
+    <input id="logPass" type="password" placeholder="Пароль">
+    <button onclick="login()">Войти</button>
+    <p onclick="showRegister()">Нет аккаунта?</p>
+</div>
+
+<!-- APP -->
+<div class="container hidden" id="appBlock">
+    <h2>MegaGuide</h2>
+    <p id="welcome"></p>
+
+    <div class="grid">
+        <div class="card" onclick="goProfile()">👤 Профиль</div>
+        <div class="card" onclick="openMap()">🗺️ Карта</div>
+        <div class="card" onclick="goAbout()">ℹ️ О нас</div>
+    </div>
+
+    <h3>Популярные магазины</h3>
+    <div class="shops-grid" id="shops"></div>
+
+    <button onclick="logout()">Выйти</button>
+</div>
+
+<script>
+// USERS
+function getUsers() {
+    return JSON.parse(localStorage.getItem("users")) || [];
+}
+function saveUsers(users) {
+    localStorage.setItem("users", JSON.stringify(users));
+}
+
+// REGISTER
+function register() {
+    let user = regUser.value;
+    let pass = regPass.value;
+
+    if (user === "" || pass.length < 6) {
+        alert("Ошибка");
+        return;
+    }
+
+    let users = getUsers();
+    users.push({user, pass});
+    saveUsers(users);
+
+    alert("Готово!");
+    showLogin();
+}
+
+// LOGIN
+function login() {
+    let user = logUser.value;
+    let pass = logPass.value;
+
+    let users = getUsers();
+    let found = users.find(u => u.user === user && u.pass === pass);
+
+    if (found) {
+        localStorage.setItem("currentUser", user);
+        showApp();
+    } else {
+        alert("Неверно");
+    }
+}
+
+// LOGOUT
+function logout() {
+    localStorage.removeItem("currentUser");
+    showLogin();
+}
+
+// SCREENS
+function showRegister() {
+    registerBlock.classList.remove("hidden");
+    loginBlock.classList.add("hidden");
+    appBlock.classList.add("hidden");
+}
+
+function showLogin() {
+    registerBlock.classList.add("hidden");
+    loginBlock.classList.remove("hidden");
+    appBlock.classList.add("hidden");
+}
+
+function showApp() {
+    registerBlock.classList.add("hidden");
+    loginBlock.classList.add("hidden");
+    appBlock.classList.remove("hidden");
+
+    let user = localStorage.getItem("currentUser");
+    welcome.textContent = "Привет, " + user;
+
+    loadShops();
+}
+
+// SHOPS
+function loadShops() {
+    let shopsList = [
+        {name: "Zara", url: "https://www.zara.com"},
+        {name: "Nike", url: "https://www.nike.com"},
+        {name: "Adidas", url: "https://www.adidas.com"},
+        {name: "Starbucks", url: "https://www.starbucks.com"},
+        {name: "Technodom", url: "https://www.technodom.kz"}
+    ];
+
+    shops.innerHTML = "";
+
+    shopsList.forEach(shop => {
+        let div = document.createElement("div");
+        div.className = "shop-card";
+        div.textContent = shop.name;
+
+        div.onclick = () => {
+            localStorage.setItem("selectedShop", JSON.stringify(shop));
+            window.location.href = "shop.html";
+        };
+
+        shops.appendChild(div);
+    });
+}
+
+// NAVIGATION
+function openMap() {
+    window.location.href = "map.html";
+}
+
+function goProfile() {
+    window.location.href = "profile.html";
+}
+
+function goAbout() {
+    window.location.href = "about.html";
+}
+
+// AUTO LOGIN
+window.onload = function() {
+    if (localStorage.getItem("currentUser")) {
+        showApp();
+    } else {
+        showLogin();
+    }
+}
+</script>
+
+</body>
+</html>

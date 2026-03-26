@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>О приложении</title>
+
+<style>
+body { margin:0; font-family:'Segoe UI'; background:#f5f6fa; }
+
+.header {
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    color:white;
+    padding:30px;
+    text-align:center;
+}
+
+.container { padding:20px; }
+
+.card {
+    background:white;
+    padding:20px;
+    border-radius:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2>MegaGuide</h2>
+</div>
+
+<div class="container">
+    <div class="card">
+        <p>Приложение для просмотра магазинов и акций</p>
+        <button onclick="back()">Назад</button>
+    </div>
+</div>
+
+<script>
+function back() {
+    window.location.href = "main.html";
+}
+</script>
+
+</body>
+</html>
